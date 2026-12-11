@@ -1,0 +1,75 @@
+# Copiar a proyecto.yaml y completar. Los skills leen este archivo.
+# Si falta un dato, lo piden; no lo inventan.
+
+negocio:
+  nombre: Tu Concesionaria
+  sitio: https://tuconcesionaria.com.ar
+  modelo: marketplace de autos (0 km y usados)
+  board: Marcelo                  # aprueba campañas y presupuesto
+  tono_de_marca: ""               # 2-3 rasgos + ejemplos de qué NO decir
+  zonas_prioritarias: []
+
+monetizacion:                     # completar; el agente no lo supone
+  fuentes_de_ingreso: []          # ej. planes, destacados, publicidad
+  vendedores_bonificados: "concesionarias que vienen de deConcesionarias publican sin cargo"
+  ingreso_por_vendedor_mensual: null
+
+metas:
+  horizonte_dias: 90
+  consultas_mensuales: null
+  vendedores_activos: null
+  publicaciones_activas: null
+
+historico:                        # sin esto, escenarios rotulados "NO VALIDADO"
+  periodo: ""
+  visitas_a_ficha_por_publicacion: null
+  tasa_visita_a_consulta: null
+  tasa_respuesta_vendedor: null
+  costo_por_consulta_por_canal: {}
+  tasa_prospecto_a_vendedor_activo: null
+
+# Herramientas que el agente puede usar vía MCP/conectores.
+# nombre_mcp: el nombre del servidor tal como aparece en Paperclip.
+# acceso: lectura | borrador | accion_con_aprobacion | autonomo
+herramientas:
+  panel_agentes:
+    nombre_mcp: ""                # MCP del panel de Tu Concesionaria
+    funciones:
+      video_desde_foto: accion_con_aprobacion   # generar no publica nada; ajustar si se quiere autónomo
+      limpieza_de_fotos: autonomo
+      catalogos: lectura                         # los genera el sistema
+  extension_marketplace_facebook:
+    tipo: extension de navegador  # requiere navegador controlado por el agente
+    acceso: accion_con_aprobacion
+  redes:
+    instagram: { nombre_mcp: "", acceso: accion_con_aprobacion }
+    facebook:  { nombre_mcp: "", acceso: accion_con_aprobacion }
+    tiktok:    { nombre_mcp: "", acceso: accion_con_aprobacion }
+    youtube:   { nombre_mcp: "", acceso: accion_con_aprobacion }
+  google_search_console: { nombre_mcp: "", acceso: lectura }   # sin límite de consulta
+  google_analytics:      { nombre_mcp: "", acceso: lectura }   # sin límite de consulta
+  meta_ads:   { nombre_mcp: "", acceso: lectura }
+  google_ads: { nombre_mcp: "", acceso: lectura }
+  tiktok_ads: { nombre_mcp: "", acceso: lectura }
+  chatgpt_ads: { nombre_mcp: "", acceso: lectura }
+  brevo:      { nombre_mcp: "", acceso: borrador }
+  whatsapp:   { nombre_mcp: "", acceso: borrador, opt_in_documentado: false }
+
+presupuesto:
+  aprobado_por_board: null        # monto y período vigentes
+  tope_diario: null
+  regla_pausa: "pausar y avisar si gasto > tope o costo por consulta > 2x objetivo 3 días seguidos"
+
+publicacion_organica:
+  # Si el Board aprueba un calendario, el agente puede publicar lo que está en él sin pedir de nuevo.
+  calendario_aprobado: ""         # ruta o link; vacío = cada post pide aprobación
+
+editorial:
+  fuentes_confiables: []
+  fuentes_primarias: []           # marcas, ACARA, ADEFA, organismos oficiales
+  idioma: es-AR
+
+responsables:
+  board: Marcelo
+  tecnico: Simón
+  kill_switch: Marcelo
